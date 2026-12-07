@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit Forensic Quiz — Bank Soal 03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <!-- Dashboard -->
+  <section id="v-home" class="view">
+    <h1>Audit Forensic Quiz</h1>
+    <p class="lead">Latihan soal kompetensi audit forensik — Bank Soal 03. Jawaban dan pembahasan baru ditampilkan setelah sesi selesai.</p>
+    <div class="stats">
+      <div class="card stat"><b>80</b><span>Total soal</span></div>
+      <div class="card stat"><b>5</b><span>Kompetensi</span></div>
+    </div>
+    <div class="card">
+      <h2>Mulai latihan</h2>
+      <p class="muted">Pilih jumlah soal. Soal dan opsi diacak setiap sesi baru.</p>
+      <p class="muted small">Pilih kompetensi</p>
+      <div class="competencies" id="competencies"></div>
+      <div class="sizes" id="sizes"></div>
+      <button class="btn primary block" id="btnStart">Mulai latihan</button>
+    </div>
+    <div class="card">
+      <div class="row">
+        <h2>Riwayat nilai</h2>
+        <button class="btn ghost small" id="btnClear">Hapus riwayat</button>
+      </div>
+      <div id="history"></div>
+    </div>
+  </section>
+
+  <!-- Kuis -->
+  <section id="v-quiz" class="view" hidden>
+    <div class="topbar">
+      <div><b id="qprog"></b> <span class="muted" id="qans"></span></div>
+      <button class="btn ghost small" id="btnEnd">Akhiri kuis</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="card qcard">
+      <p class="muted small" id="qcomp"></p>
+      <h2 id="qtext" class="qtext"></h2>
+      <div id="opts" class="opts"></div>
+    </div>
+    <div class="nav">
+      <button class="btn" id="btnPrev">Sebelumnya</button>
+      <button class="btn primary" id="btnNext">Berikutnya</button>
+    </div>
+    <details class="card grid-wrap" open>
+      <summary>Navigasi soal</summary>
+      <div id="grid" class="grid"></div>
+    </details>
+  </section>
+
+  <!-- Hasil -->
+  <section id="v-result" class="view" hidden>
+    <h1>Hasil latihan</h1>
+    <div class="card scorebox">
+      <div class="score"><b id="rScore"></b><span>Nilai akhir</span></div>
+      <p class="muted" id="rDate"></p>
+    </div>
+    <div class="stats four">
+      <div class="card stat"><b id="rC"></b><span>Benar</span></div>
+      <div class="card stat"><b id="rW"></b><span>Salah</span></div>
+      <div class="card stat"><b id="rB"></b><span>Tidak dijawab</span></div>
+      <div class="card stat"><b id="rT"></b><span>Durasi</span></div>
+    </div>
+    <div class="card competency-result">
+      <h2>Hasil per kompetensi</h2>
+      <div id="rCompetencies"></div>
+    </div>
+    <p class="muted center" id="rFormula"></p>
+    <div class="nav">
+      <button class="btn" id="btnHome">Beranda</button>
+      <button class="btn primary" id="btnReview">Review &amp; pembahasan</button>
+    </div>
+  </section>
+
+  <!-- Review -->
+  <section id="v-review" class="view" hidden>
+    <div class="topbar">
+      <h1>Review &amp; pembahasan</h1>
+      <button class="btn ghost small" id="btnBackResult">Kembali</button>
+    </div>
+    <div class="chips" id="filters"></div>
+    <div id="reviewList"></div>
+  </section>
+
+</main>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h3 id="dlgTitle"></h3>
+    <p id="dlgMsg" class="muted"></p>
+    <div class="nav">
+      <button class="btn" value="no">Batal</button>
+      <button class="btn primary" value="yes" id="dlgOk">Ya</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
